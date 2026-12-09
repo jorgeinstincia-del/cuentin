@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuentín — cuentos narrados para dormir</title>
+<meta name="description" content="Audiocuentos infantiles en español para la rutina de dormir: voz cálida, ilustraciones suaves y finales tranquilos. Cuento nuevo cada semana.">
+<meta name="theme-color" content="#141b33">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Cuentín</h1>
+  <p class="tag">Cuentos narrados para dormir. Pantalla quieta, mente despierta, ojitos cerrados.</p>
+</header>
+
+<main>
+  <article class="story-card">
+    <img src="img/escena-1.jpg" alt="Martina descubre un faro diminuto entre las rocas de la playa al atardecer" loading="lazy">
+    <div class="story-info">
+      <h2>Martina y el faro de las estrellas</h2>
+      <p class="meta">5 minutos · De 3 a 7 años · Tranquilo</p>
+      <p>Martina encuentra en la playa un faro diminuto donde un cangrejo farero guarda las estrellas que se pierden. Lucerina, la estrella más tímida, no se atreve a volver al cielo.</p>
+      <audio controls preload="metadata" src="cuentos/martina-y-el-faro-de-las-estrellas.mp3"></audio>
+      <details>
+        <summary>Leer el cuento</summary>
+        <div id="texto" class="texto"></div>
+      </details>
+    </div>
+  </article>
+
+  <section class="note">
+    <h2>Cómo está hecho</h2>
+    <p>Cuentín crea audiocuentos originales en español: el texto, la narración y las ilustraciones se producen con ayuda de inteligencia artificial y se revisan antes de publicarse, como exige la Ley de IA europea. La voz es sintética (no es una persona real ni una voz clonada). No usamos cookies ni recogemos datos de los niños: la web no pide nada, solo se escucha.</p>
+    <p>Para papás y mamás: la rutina recomendada es bajar la luz, dejar el móvil o la tableta boca abajo y escuchar juntos el cuento.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Cuentín · Cuentos para dormir · Contenido generado con IA y revisado por humanos</p>
+</footer>
+
+<script>
+fetch('cuentos/martina-y-el-faro-de-las-estrellas.txt')
+  .then(r => r.text())
+  .then(t => {
+    document.getElementById('texto').innerHTML = t.trim().split(/\n\s*\n/)
+      .map(p => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('');
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
